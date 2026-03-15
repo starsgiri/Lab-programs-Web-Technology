@@ -1,0 +1,78 @@
+<html>
+	<head>
+		<title>Country Capital Selector</title>
+		<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 20px;
+		}
+		label {
+			font-size: 18px;
+			margin-right: 10px;
+		}
+		select {
+			font-size: 16px;
+			padding: 5px;
+		}
+		#info-box {
+			display: none;
+			margin-top: 20px;
+		}
+		#info-box .capital {
+			font-size: 18px;
+			font-weight: bold;
+			color: blue;
+		}
+		</style>
+	</head>
+	<body>
+		<h1>Country and Capital Selector</h1>
+		<label for="country">Select a Country:</label>
+		<select id="country" onchange="showCapital()">
+			<option value="">--Select--</option>
+			<option value="Canada">Canada</option>
+			<option value="India">India</option>
+			<option value="Japan">Japan</option>
+			<option value="UK">UK</option>
+			<option value="United States">United States</option>
+		</select>
+
+		<div id="info-box">
+			<div id="capital" class="capital"></div>
+		</div>
+
+		<script>
+			const countryData = {
+				"Canada": {
+					capital: "Capital : Ottawa"
+				},
+				"India": {
+					capital: "Capital : New Delhi"
+				},
+				"Japan": {
+					capital: "Capital : Tokyo"
+				},
+				"UK": {
+					capital: "Capital : London"
+				},
+				"United States": {
+					capital: "Capital : Washington D.C."
+				}
+			};
+
+			function showCapital() {
+				const countryselect = document.getElementById("country");
+				const infoBox = document.getElementById("info-box");
+				const selected = countryselect.value;
+
+				if (selected && countryData[selected]) {
+					const data = countryData[selected];
+					document.getElementById("capital").innerHTML = data.capital;
+					infoBox.style.display = "block";
+				} else {
+					infoBox.style.display = "none";
+				}
+			}
+		</script>
+	</body>
+</html>
